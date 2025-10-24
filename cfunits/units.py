@@ -1066,19 +1066,19 @@ class Units:
         value_error = ValueError(f"Can't do {self!r} * {other!r}")
 
         if isinstance(other, self.__class__):
-            if self._isreftime or other._isreftime:
-                raise value_error
-
-            try:
-                ut_unit = _ut_multiply(self._ut_unit, other._ut_unit)
-            except:
-                raise value_error
-        else:
             if self._isreftime:
                 raise value_error
 
             try:
                 ut_unit = _ut_scale(_c_double(other), self._ut_unit)
+            except:
+                raise value_error
+        else:
+            if self._isreftime or other._isreftime:
+                raise value_error
+
+            try:
+                ut_unit = _ut_multiply(self._ut_unit, other._ut_unit)
             except:
                 raise value_error
 
