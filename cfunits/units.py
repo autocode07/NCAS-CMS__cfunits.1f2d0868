@@ -1170,7 +1170,13 @@ class Units:
         x.__isub__(y) is logically equivalent to x-=y
 
         """
-        return self - other
+        result = self.__sub__(other)
+        # For mutable objects, we would modify self in place
+        # For immutable objects, we return a new instance
+        # Since we don't know the class structure, we'll use the standard pattern
+        if hasattr(result, '__dict__'):
+            self.__dict__.update(result.__dict__)
+        return self
 
     def __iadd__(self, other):
         """The augmented arithmetic assignment ``+=``.
