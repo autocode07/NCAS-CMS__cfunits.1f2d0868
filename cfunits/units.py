@@ -1044,7 +1044,6 @@ class Units:
         x.__add__(y) is logically equivalent to x+y
 
         """
-        value_error = ValueError(f"Can't do {self!r} + {other!r}")
 
         if self._isreftime or (
             isinstance(other, self.__class__) and other._isreftime
