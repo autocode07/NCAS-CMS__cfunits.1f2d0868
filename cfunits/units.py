@@ -2015,9 +2015,9 @@ class Units:
             opts |= _UT_DEFINITION
 
         if _ut_format(ut_unit, _string_buffer, _sizeof_buffer, opts) != -1:
-            out = _string_buffer.value
-        else:
             raise ValueError(f"Can't format unit {self!r}")
+        else:
+            out = _string_buffer.value
 
         if self.isreftime:
             out = str(out, "utf-8")  # needs converting from byte-string
