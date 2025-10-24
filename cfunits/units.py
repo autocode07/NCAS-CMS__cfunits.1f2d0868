@@ -1051,12 +1051,6 @@ class Units:
         ):
             raise value_error
 
-        try:
-            _ut_unit = _ut_offset(self._ut_unit, _c_double(-other))
-            return type(self)(_ut_unit=_ut_unit)
-        except:
-            raise value_error
-
     def __mul__(self, other):
         """The binary arithmetic operation ``*``.
 
