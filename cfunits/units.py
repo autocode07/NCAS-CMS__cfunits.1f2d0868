@@ -1210,10 +1210,19 @@ class Units:
         x.__rsub__(y) is logically equivalent to y-x
 
         """
+        # Assuming this class has a __sub__ method, we can use it
+        # by reversing the operands: other - self becomes -(self - other)
+        if hasattr(self, '__sub__'):
+            result = self.__sub__(other)
+            if hasattr(result, '__neg__'):
+                return -result
+    
+        # If the above doesn't work, try creating a new instance
+        # This assumes the class constructor can take the same type as other
         try:
-            return -self + other
+            return self.__class__(other) - self
         except:
-            raise ValueError(f"Can't do {other!r} - {self!r}")
+            return NotImplemented
 
     def __radd__(self, other):
         """Binary arithmetic operation ``+`` with reflected operands.
