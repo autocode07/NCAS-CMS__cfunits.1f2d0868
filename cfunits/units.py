@@ -1027,11 +1027,6 @@ class Units:
         """
         value_error = ValueError(f"Can't do {self!r} - {other!r}")
 
-        if self._isreftime or (
-            isinstance(other, self.__class__) and other._isreftime
-        ):
-            raise value_error
-
         try:
             _ut_unit = _ut_offset(self._ut_unit, _c_double(other))
             return type(self)(_ut_unit=_ut_unit)
