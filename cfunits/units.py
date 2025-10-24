@@ -961,7 +961,10 @@ class Units:
 
     def __deepcopy__(self, memo):
         """Used if copy.deepcopy is called on the variable."""
-        return self
+        return self.__class__(
+            units=getattr(self, '_units', None),
+            calendar=getattr(self, '_calendar', None)
+        )
 
     def __bool__(self):
         """Truth value testing and the built-in operation ``bool``.
