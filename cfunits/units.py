@@ -947,17 +947,10 @@ class Units:
         x.__str__() is logically equivalent to str(x)
 
         """
-        string = []
         if self._units is not None:
-            if self._units == "":
-                string.append("''")
-            else:
-                string.append(str(self._units))
-
-        if self._calendar is not None:
-            string.append(f"{self._calendar}")
-
-        return " ".join(string)
+            return self._units
+        else:
+            return ""
 
     def __deepcopy__(self, memo):
         """Used if copy.deepcopy is called on the variable."""
