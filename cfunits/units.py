@@ -959,10 +959,6 @@ class Units:
 
         return " ".join(string)
 
-    def __deepcopy__(self, memo):
-        """Used if copy.deepcopy is called on the variable."""
-        return self
-
     def __bool__(self):
         """Truth value testing and the built-in operation ``bool``.
 
@@ -1034,25 +1030,6 @@ class Units:
 
         try:
             _ut_unit = _ut_offset(self._ut_unit, _c_double(other))
-            return type(self)(_ut_unit=_ut_unit)
-        except:
-            raise value_error
-
-    def __add__(self, other):
-        """The binary arithmetic operation ``+``.
-
-        x.__add__(y) is logically equivalent to x+y
-
-        """
-        value_error = ValueError(f"Can't do {self!r} + {other!r}")
-
-        if self._isreftime or (
-            isinstance(other, self.__class__) and other._isreftime
-        ):
-            raise value_error
-
-        try:
-            _ut_unit = _ut_offset(self._ut_unit, _c_double(-other))
             return type(self)(_ut_unit=_ut_unit)
         except:
             raise value_error
@@ -1188,14 +1165,6 @@ class Units:
         """
         return self * other
 
-    def __idiv__(self, other):
-        """The augmented arithmetic assignment ``/=``.
-
-        x.__idiv__(y) is logically equivalent to x/=y
-
-        """
-        return self / other
-
     def __ipow__(self, other):
         """The augmented arithmetic assignment ``**=``.
 
@@ -1292,22 +1261,6 @@ class Units:
 
         """
         return self.__rdiv__(other)
-
-    def __mod__(self, other):
-        """The binary arithmetic operation ``%``.
-
-        x.__mod__(y) is logically equivalent to y%x
-
-        """
-        raise ValueError(f"Can't do {other!r} % {self!r}")
-
-    def __neg__(self):
-        """The unary arithmetic operation ``-``.
-
-        x.__neg__() is logically equivalent to -x
-
-        """
-        return self * -1
 
     def __pos__(self):
         """The unary arithmetic operation ``+``.
@@ -1512,42 +1465,6 @@ class Units:
         return bool(_ut_are_convertible(ut_unit, _pressure_ut_unit))
 
     @property
-    def islatitude(self):
-        """True if and only if the units are latitude units.
-
-        This is the case if and only if the `units` attribute is one of
-        ``'degrees_north'``, ``'degree_north'``, ``'degree_N'``,
-        ``'degrees_N'``, ``'degreeN'``, and ``'degreesN'``.
-
-        Note that units of ``'degrees'`` are not latitude units.
-
-        .. seealso:: `isdimensionless`, `islongitude`, `ispressure`,
-                     `isreftime`, `istime`
-
-        **Examples:**
-
-        >>> Units('degrees_north').islatitude
-        True
-        >>> Units('degrees').islatitude
-        False
-        >>> Units('degrees_east').islatitude
-        False
-        >>> Units('kg').islatitude
-        False
-        >>> Units().islatitude
-        False
-
-        """
-        return self._units in (
-            "degrees_north",
-            "degree_north",
-            "degree_N",
-            "degrees_N",
-            "degreeN",
-            "degreesN",
-        )
-
-    @property
     def islongitude(self):
         """True if and only if the units are longitude units.
 
@@ -1622,34 +1539,6 @@ class Units:
             return False
 
         return bool(_ut_are_convertible(ut_unit, _day_ut_unit))
-
-    @property
-    def isvalid(self):
-        """Whether the units are valid.
-
-        .. seealso:: `reason_notvalid`
-
-        **Examples:**
-
-        >>> u = Units('km')
-        >>> u.isvalid
-        True
-        >>> u.reason_notvalid
-        ''
-
-        >>> u = Units('Bad Units')
-        >>> u.isvalid
-        False
-        >>> u.reason_notvalid
-        "Invalid units: 'Bad Units'; Not recognised by UDUNITS"
-        >>> u = Units('days since 2000-1-1', calendar='Bad Calendar')
-        >>> u.isvalid
-        False
-        >>> u.reason_notvalid
-        "Invalid calendar='Bad Calendar'; calendar must be one of ['standard', 'gregorian', 'proleptic_gregorian', 'noleap', 'julian', 'all_leap', '365_day', '366_day', '360_day'], got 'bad calendar'"
-
-        """
-        return getattr(self, "_isvalid", False)
 
     @property
     def reason_notvalid(self):
@@ -1756,32 +1645,6 @@ class Units:
 
         raise AttributeError(
             f"{self.__class__.__name__} has no attribute 'calendar'"
-        )
-
-    @property
-    def units(self):
-        """The units.
-
-        May be any string allowed by the units CF property.
-
-        .. seealso:: `calendar`
-
-        **Examples:**
-
-        >>> Units('kg').units
-        'kg'
-        >>> Units('seconds').units
-        'seconds'
-        >>> Units('days since 2000-1-1', calendar='366_day').units
-        'days since 2000-1-1'
-
-        """
-        value = self._units
-        if value is not None:
-            return value
-
-        raise AttributeError(
-            f"{self.__class__.__name__} object has no attribute 'units'"
         )
 
     # ----------------------------------------------------------------
