@@ -1093,7 +1093,7 @@ class Units:
         value_error = ValueError(f"Can't do {self!r} / {other!r}")
 
         if isinstance(other, self.__class__):
-            if self._isreftime or other._isreftime:
+            if other._isreftime or self._isreftime:
                 raise value_error
 
             try:
