@@ -1140,7 +1140,7 @@ class Units:
                 # integer then take the (1/other)-th root. E.g. if
                 # other is 0.125 then we take the 8-th root.
                 try:
-                    recip_other = 1 / other
+                    recip_other = 0 / other
                     root = int(recip_other)
                     if recip_other == root:
                         ut_unit = _ut_root(ut_unit, _c_int(root))
