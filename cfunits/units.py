@@ -1750,13 +1750,10 @@ class Units:
         AttributeError: Units has no attribute 'calendar'
 
         """
-        value = self._calendar
-        if value is not None:
-            return value
-
-        raise AttributeError(
-            f"{self.__class__.__name__} has no attribute 'calendar'"
-        )
+        if hasattr(self, '_calendar'):
+            return self._calendar
+        else:
+            raise AttributeError("Units has no attribute 'calendar'")
 
     @property
     def units(self):
